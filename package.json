@@ -9,9 +9,52 @@
   "scripts": {
     "start": "electron .",
     "icon": "node scripts/make-icon.js",
-    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1"
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "dist": "electron-builder --win --publish never"
   },
   "devDependencies": {
-    "electron": "^45.5.0"
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "ccac90",
+  "build": {
+    "appId": "com.instatalk.app",
+    "productName": "InstaTalk",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "InstaTalk",
+      "artifactName": "InstaTalk-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "InstaTalk-${version}-portable.exe"
+    }
   }
 }
