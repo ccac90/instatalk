@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>InstaTalk</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body class="main">
+  <aside class="side">
+    <nav aria-label="메뉴">
+      <button data-go="reels" title="릴스" aria-label="릴스">
+        <svg class="off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><path d="M10.2 8.9v6.2l5.1-3.1z"/></svg>
+        <svg class="on" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M8.4 2.8h7.2a5.6 5.6 0 0 1 5.6 5.6v7.2a5.6 5.6 0 0 1-5.6 5.6H8.4a5.6 5.6 0 0 1-5.6-5.6V8.4a5.6 5.6 0 0 1 5.6-5.6zm1.6 5.7v7l5.8-3.5z"/></svg>
+      </button>
+      <button data-go="inbox" class="active" title="채팅" aria-label="채팅">
+        <svg class="off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4.2c-5 0-9 3.1-9 7 0 2.4 1.5 4.5 3.9 5.8l-.8 3.2 3.7-2.2c.7.1 1.4.2 2.2.2 5 0 9-3.1 9-7s-4-7-9-7z"/></svg>
+        <svg class="on" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4c-5.4 0-9.8 3.5-9.8 7.8 0 2.6 1.6 4.9 4.1 6.3l-.9 3.3c-.1.4.3.7.7.5l4-2.4c.6.1 1.2.1 1.9.1 5.4 0 9.8-3.5 9.8-7.8S17.4 3.4 12 3.4z"/></svg>
+        <span class="badge" id="badge"></span>
+      </button>
+      <button data-go="requests" title="메시지 요청" aria-label="메시지 요청">
+        <svg class="off" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.8 13.2 6.6 5.5h10.8l2.8 7.7v5.3a1 1 0 0 1-1 1H4.8a1 1 0 0 1-1-1z"/><path d="M3.8 13.2h4.6l1.2 2.3h4.8l1.2-2.3h4.6"/></svg>
+        <svg class="on" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.7h12a1 1 0 0 1 .9.7l2.7 7.3H16l-1.2 2.3H9.2L8 12.7H2.4l2.7-7.3a1 1 0 0 1 .9-.7z"/><path d="M2.3 14.3h4.9l1.2 2.3h7.2l1.2-2.3h4.9v4.3c0 .9-.7 1.6-1.6 1.6H3.9c-.9 0-1.6-.7-1.6-1.6z"/></svg>
+      </button>
+    </nav>
+    <div class="bottom">
+      <button id="bell" title="알림 켜짐 (누르면 끄기)" aria-label="알림">
+        <svg class="ring" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 10a5.7 5.7 0 0 1 11.4 0v3.6l1.8 3H4.5l1.8-3z"/><path d="M10 19.5a2.1 2.1 0 0 0 4 0"/></svg>
+        <svg class="muted" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 10a5.7 5.7 0 0 1 11.4 0v3.6l1.8 3H4.5l1.8-3z"/><path d="M10 19.5a2.1 2.1 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>
+      </button>
+      <button id="menu" title="설정" aria-label="설정">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+      <button id="account" title="계정 (계정 전환 · 로그아웃)" aria-label="계정" aria-haspopup="menu">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4.1 3.4-6.7 7.5-6.7s7.5 2.6 7.5 6.7"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="titlebar">
+    <div class="volume" id="volume" title="릴스 소리 (휠로도 조절)">
+      <button id="playBtn" class="play" aria-label="일시정지" title="일시정지 (Space)">
+        <svg class="p-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></svg>
+        <svg class="p-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.9l12-7.4c.6-.4.6-1.3 0-1.7l-12-7.4C7.9 3.3 7 3.8 7 4.6z"/></svg>
+      </button>
+      <span class="sep" aria-hidden="true"></span>
+      <button id="muteBtn" aria-label="음소거">
+        <svg class="v-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <svg class="v-low" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>
+        <svg class="v-high" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg>
+      </button>
+      <input type="range" id="volRange" min="0" max="100" step="5" value="50" aria-label="릴스 소리 크기 (%)">
+      <output id="volValue" for="volRange">50%</output>
+    </div>
+    <div class="controls">
+      <button class="ctl" data-win="min" title="최소화" aria-label="최소화">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor"/></svg>
+      </button>
+      <button class="ctl" data-win="max" title="최대화" aria-label="최대화">
+        <svg class="maximize" width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg>
+        <svg class="restore" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"><rect x=".5" y="2.5" width="7" height="7"/><path d="M2.5 2.5v-2h7v7h-2"/></svg>
+      </button>
+      <button class="ctl close" data-win="close" title="닫기 (트레이로 숨기기)" aria-label="닫기">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9" stroke="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="head">
+    <h1 id="title">채팅</h1>
+    <div class="tools">
+      <button id="search" title="채팅방 검색" aria-label="검색">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+      </button>
+      <button id="newchat" title="새 채팅" aria-label="새 채팅">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2c-5 0-9 3.1-9 7 0 2.4 1.5 4.5 3.9 5.8l-.8 3.2 3.7-2.2c.7.1 1.4.2 2.2.2 5 0 9-3.1 9-7s-4-7-9-7z"/><path d="M12 8.2v6M9 11.2h6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="loading" role="status" aria-label="릴스 불러오는 중"><span class="spinner"></span></div>
+
+  <script src="main-ui.js"></script>
+</body>
+</html>

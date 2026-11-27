@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>채팅</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body class="chat">
+  <div class="titlebar">
+    <div class="controls">
+      <button class="ctl" id="pin" data-win="pin" title="항상 위에 표시" aria-label="항상 위에 표시">
+        <svg class="off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5z"/><path d="M12 13v7.5"/></svg>
+        <svg class="on" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5z"/><path d="M12 13v7.5" fill="none"/></svg>
+      </button>
+      <button class="ctl" data-win="min" title="최소화" aria-label="최소화">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 5.5h10" stroke="currentColor"/></svg>
+      </button>
+      <button class="ctl" data-win="max" title="최대화" aria-label="최대화">
+        <svg class="maximize" width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg>
+        <svg class="restore" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"><rect x=".5" y="2.5" width="7" height="7"/><path d="M2.5 2.5v-2h7v7h-2"/></svg>
+      </button>
+      <button class="ctl close" data-win="close" title="닫기 (Esc)" aria-label="닫기">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9" stroke="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="loading" role="status" aria-label="채팅방 불러오는 중"><span class="spinner"></span></div>
+  <div class="bottombar">
+    <label class="opacity" title="채팅창 투명도 (휠로도 조절)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
+      <input type="range" id="opacityRange" min="30" max="100" step="5" value="100" aria-label="채팅창 불투명도 (%)">
+      <output id="opacityValue" for="opacityRange">100%</output>
+    </label>
+  </div>
+  <script src="chat-ui.js"></script>
+</body>
+</html>

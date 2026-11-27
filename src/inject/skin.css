@@ -1,0 +1,384 @@
+/* InstaTalk 스킨 — 인스타그램 DM을 카카오톡 PC처럼.
+   preload/insta.js 가 달아 둔 data-it-* 표시만 골라서 꾸민다.
+   cssOrigin 'user' 로 주입되므로 !important 가 인스타 스타일보다 항상 이긴다. */
+
+:root {
+  --it-yellow: #fee500;
+  --it-yellow-hover: #f5dc00;
+  --it-chat-bg: #bacee0;
+  --it-text: #191919;
+  --it-sub: #7f7f7f;
+  --it-faint: #a6a6a6;
+  --it-line: #ececec;
+  --it-hover: #f6f6f6;
+  --it-badge: #fa5b3d;
+  --it-font: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+/* ---------------------------------------------------------------- 공통 */
+html body,
+html body *:not(svg):not(path):not(circle):not(rect):not(g) {
+  font-family: var(--it-font) !important;
+  letter-spacing: -0.1px;
+}
+
+::-webkit-scrollbar { width: 9px !important; height: 9px !important; background: transparent !important; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18) !important;
+  border-radius: 5px !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(0, 0, 0, 0.3) !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+
+/* 인스타는 페이지 전체에 항상 세로 스크롤바 자리를 잡아 둔다(overflow-y: scroll).
+   실제로 스크롤할 내용은 목록 안에만 있으므로, 오른쪽에 빈 띠가 생기지 않게 문서 스크롤바는 없앤다 */
+html { scrollbar-width: none !important; }
+
+/* 화면이 바뀔 때 제목에 생기는 포커스 테두리 숨김 */
+h1:focus, h2:focus, [tabindex="-1"]:focus { outline: none !important; box-shadow: none !important; }
+
+/* 목록 창(채팅 · 친구 · 요청 · 검색)의 프로필 사진은 모두 카톡식 둥근 사각형 */
+html[data-it-role="main"] img,
+html[data-it-role="main"] span:has(> img) { border-radius: 38% !important; }
+
+/* 목록 창이 대화로 잠깐 넘어가는 순간에는 아무것도 안 보이게 (곧바로 채팅창이 뜬다) */
+html[data-it-mode="hidden"] body { visibility: hidden !important; }
+
+/* ---------------------------------------------------------------- 채팅 목록 */
+html[data-it-mode="list"] [data-it="ig-header"],
+html[data-it-mode="list"] [data-it="notes"],
+html[data-it-mode="list"] [data-it="title-row"] { display: none !important; }
+
+html[data-it-mode="list"]:not([data-it-search="1"]) [data-it="search"] { display: none !important; }
+html[data-it-mode="list"] [data-it="search"] { padding: 2px 0 8px !important; }
+html[data-it-mode="list"] [data-it="search"] label {
+  background: #f2f2f2 !important;
+  border-radius: 6px !important;
+  min-height: 34px !important;
+  height: 34px !important;
+}
+html[data-it-mode="list"] [data-it="search"] input {
+  background: transparent !important;
+  color: var(--it-text) !important;
+  font-size: 13px !important;
+  height: 34px !important;
+}
+
+[data-it="row"] {
+  position: relative !important;
+  background: #fff !important;
+  transition: background-color 0.08s;
+}
+[data-it="row"]:hover { background: var(--it-hover) !important; }
+[data-it="row"]:active { background: #efefef !important; }
+
+/* 프로필 사진: 카톡의 둥근 사각형 */
+[data-it="avatar"] { zoom: 0.86; }
+[data-it="avatar"] canvas { display: none !important; } /* 스토리 링 */
+[data-it="avatar"] img,
+[data-it="avatar"] span,
+[data-it="avatar"] > div > div:not(:empty) { border-radius: 38% !important; }
+
+/* 이름 · 미리보기 */
+[data-it="text"] { position: relative !important; padding-right: 50px !important; }
+[data-it="text"] *:not([data-it="time"]) { position: static !important; }
+[data-it="text"] span[title],
+[data-it="text"] span[title] * {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--it-text) !important;
+}
+[data-it="text"] svg { color: var(--it-faint) !important; width: 11px !important; height: 11px !important; }
+[data-it="preview"] { margin-top: 3px !important; }
+[data-it="preview"] span {
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: var(--it-sub) !important;
+}
+
+/* 시간: 오른쪽 위로 */
+[data-it="time"] {
+  position: absolute !important;
+  top: -1px !important;
+  right: 0 !important;
+}
+[data-it="time"] > span:first-child { display: none !important; } /* 가운뎃점 */
+[data-it="time"] span,
+[data-it="time"] abbr {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--it-faint) !important;
+  text-decoration: none !important;
+}
+
+/* 안 읽음: 파란 점 대신 카톡의 빨간 숫자 배지 */
+[data-it="dot"] { display: none !important; }
+[data-it="row"][data-it-unread="1"] [data-it="text"]::after {
+  content: attr(data-it-badge);
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--it-badge);
+  color: #fff;
+  font: 700 11px/18px var(--it-font);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- 채팅방 */
+html[data-it-mode="chat"] body,
+html[data-it-mode="chat"] [data-pagelet="IGDMessagesList"],
+html[data-it-mode="chat"] [data-pagelet="IGDMessagesList"] > div {
+  background: var(--it-chat-bg) !important;
+}
+
+/* 머리글: 배경과 같은 색, 뒤로 가기 버튼 숨김 */
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"],
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] > div {
+  background: var(--it-chat-bg) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+html[data-it-mode="chat"] [data-it="back"] { display: none !important; }
+/* 머리글 빈 곳을 누른 채 끌면 창이 움직인다 (이름 · 버튼은 그대로 눌린다) */
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] { -webkit-app-region: drag; }
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] :is(a, button, input, textarea, [role="button"], [role="link"], [tabindex="0"]) {
+  -webkit-app-region: no-drag;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] a[href] { padding-left: 6px !important; }
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] img,
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] span:has(> img) {
+  border-radius: 38% !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] h2,
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] h2 * {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--it-text) !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] span:not(h2 span) {
+  color: #4b5c6c !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDInboxHeaderOffMsys"] svg { color: #3c4a57 !important; }
+
+/* 날짜 · 시간 구분선 → 가운데 반투명 알약 */
+html[data-it-mode="chat"] [data-it="sep"],
+html[data-it-mode="chat"] [data-it="sep"] div { align-items: center !important; }
+html[data-it-mode="chat"] [data-it="sep"] span[dir="auto"] {
+  display: inline-block !important;
+  width: auto !important;
+  padding: 3px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(40, 60, 80, 0.32) !important;
+  color: #fff !important;
+  font-size: 11.5px !important;
+  line-height: 16px !important;
+  -webkit-line-clamp: unset !important;
+}
+
+/* 말풍선 색은 인스타가 CSS 변수로 칠한다. 변수 자체를 카톡 색으로 바꿔 두면
+   방금 보낸 메시지도 (표시가 붙기 전부터) 처음부터 노랗게 그려진다 */
+html[data-it-mode="chat"],
+html[data-it-mode="chat"] [data-pagelet="IGDMessagesList"] * {
+  --ig-outgoing-message-bubble: 254, 229, 0 !important;
+  --ig-incoming-message-bubble: 255, 255, 255 !important;
+  --chat-outgoing-message-bubble-background-color: #fee500 !important;
+  --chat-incoming-message-bubble-background-color: #ffffff !important;
+  --chat-outgoing-message-background-gradient: none !important;
+  --igd-outgoing-message-text-color: #191919 !important;
+  --igd-incoming-message-text-color: #191919 !important;
+  --chat-message-text-color: #191919 !important;
+  --chat-incoming-message-text-color: #191919 !important;
+}
+
+/* 말풍선: 텍스트가 들어 있는 role=presentation (보낸 · 받은 방향 표시 없이도 바로 적용) */
+html[data-it-mode="chat"] [role="article"] [role="presentation"]:has(> span[dir="auto"]) {
+  --always-white: #191919; /* 보낸 메시지 글자색이 이 변수를 직접 쓴다 */
+  position: relative !important;
+  overflow: visible !important;
+  border-radius: 12px !important;
+  padding: 7px 11px !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  outline: none !important; /* 인스타는 배경색 외곽선으로 그라데이션을 가린다 */
+}
+html[data-it-mode="chat"] [role="article"] div:has(> [role="presentation"] > span[dir="auto"]) {
+  overflow: visible !important;
+}
+html[data-it-mode="chat"] [role="article"] [role="presentation"]:has(> span[dir="auto"]) *:not(a) {
+  color: var(--it-text) !important;
+  font-size: 13.5px !important;
+  line-height: 19px !important;
+}
+html[data-it-mode="chat"] [role="article"] [role="presentation"]:has(> span[dir="auto"]) a {
+  color: #1f5fa8 !important;
+}
+
+/* 내가 보낸 메시지: 노란 말풍선 */
+html[data-it-mode="chat"] [role="article"][data-it-dir="out"] [role="presentation"]:has(> span[dir="auto"]) {
+  background: var(--it-yellow) !important;
+}
+/* 받은 메시지: 흰 말풍선 */
+html[data-it-mode="chat"] [role="article"][data-it-dir="in"] [role="presentation"]:has(> span[dir="auto"]) {
+  background: #fff !important;
+}
+
+/* 연속 메시지의 첫 말풍선에만 꼬리 */
+html[data-it-mode="chat"] [role="article"][data-it-first="1"][data-it-dir="out"] [role="presentation"]:has(> span[dir="auto"]) {
+  border-top-right-radius: 3px !important;
+}
+html[data-it-mode="chat"] [role="article"][data-it-first="1"][data-it-dir="out"] [role="presentation"]:has(> span[dir="auto"])::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -7px;
+  border-left: 9px solid var(--it-yellow);
+  border-bottom: 9px solid transparent;
+}
+html[data-it-mode="chat"] [role="article"][data-it-first="1"][data-it-dir="in"] [role="presentation"]:has(> span[dir="auto"]) {
+  border-top-left-radius: 3px !important;
+}
+html[data-it-mode="chat"] [role="article"][data-it-first="1"][data-it-dir="in"] [role="presentation"]:has(> span[dir="auto"])::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -7px;
+  border-right: 9px solid #fff;
+  border-bottom: 9px solid transparent;
+}
+
+/* 받은 메시지의 프로필 사진: 둥근 사각형 */
+html[data-it-mode="chat"] [role="group"][data-it-dir="in"] a[href] img,
+html[data-it-mode="chat"] [role="group"][data-it-dir="in"] a[href] span:has(> img) {
+  border-radius: 38% !important;
+}
+
+/* 이미지 · 공유 게시물 카드는 흰 카드로 */
+html[data-it-mode="chat"] [role="article"][data-it-dir] [role="button"] { border-radius: 10px !important; }
+
+/* 입력창: 카톡처럼 아래쪽 흰 영역 + 노란 전송 버튼 */
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] {
+  background: #fff !important;
+  border-top: 1px solid #dfe3e7 !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] div:not([data-it="send"]):not([role="button"]) {
+  background-color: transparent !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] [data-it="pill"] {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] [role="textbox"] {
+  min-height: 44px !important;
+  font-size: 13.5px !important;
+  line-height: 20px !important;
+  color: var(--it-text) !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] [role="textbox"] ~ div,
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] [aria-hidden="true"] div {
+  font-size: 13.5px !important;
+  color: #b4b4b4 !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] svg { color: #8a8a8a !important; }
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] :is([data-it="send"], [role="button"]:has(svg[aria-label="Send"])) {
+  background: var(--it-yellow) !important;
+  border-radius: 4px !important;
+  padding: 0 !important;
+  height: 32px !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] :is([data-it="send"], [role="button"]:has(svg[aria-label="Send"])) > * { display: none !important; }
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] :is([data-it="send"], [role="button"]:has(svg[aria-label="Send"]))::after {
+  content: "전송";
+  font: 400 12.5px var(--it-font);
+  color: var(--it-text);
+}
+html[data-it-mode="chat"] [data-pagelet="IGDComposerForCannes"] :is([data-it="send"], [role="button"]:has(svg[aria-label="Send"])):hover {
+  background: var(--it-yellow-hover) !important;
+}
+
+/* ---------------------------------------------------------------- 릴스 · 동영상 보기
+   인스타 모바일 릴스 화면은 '틀 폭 = 화면 폭'을 전제로 영상과 좋아요 · 댓글 버튼을 100vw 기준으로 놓는다.
+   PC 창에서는 틀이 '높이 × 9/16' 으로 좁아져 영상이 한쪽으로 치우치고 잘리므로,
+   틀을 창 폭에 꽉 채워 휴대폰 인스타처럼 보이게 한다 (preload 가 reel-frame 표시, 보는 동안 data-it-viewer) */
+html[data-it-mode="chat"] [data-it="reel-frame"] {
+  --x-width: 100% !important;
+  --x-maxWidth: none !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+/* 스크롤바 자리(9px)가 남아 있으면 틀이 100vw 보다 좁아지므로 보는 동안에는 숨긴다 */
+html[data-it-viewer="1"] * { scrollbar-width: none !important; }
+
+/* ---------------------------------------------------------------- 릴스 탭 (목록 창 사이드바 1번) */
+html[data-it-mode="reels"] [data-it="ig-tabbar"] { display: none !important; }
+/* 릴스 칸 높이는 '100% − 하단 탭 막대 높이' 로 계산되므로, 막대를 숨긴 만큼 0 으로 */
+html[data-it-mode="reels"],
+html[data-it-mode="reels"] * { --mobile-nav-height: 0px !important; }
+html[data-it-mode="reels"] body,
+html[data-it-mode="reels"] main { background: #000 !important; }
+
+/* ---------------------------------------------------------------- 공유 창 (받는 사람 고르기)
+   휴대폰 폭 기준 102px 칸이 좁은 창에서는 2칸으로 한쪽에 쏠리므로, 창 폭을 3등분한 격자로 */
+[data-it="share-grid"] {
+  padding: 2px 2px 8px !important;
+  column-gap: 0 !important; /* 칸 폭(1/3)에 여백이 이미 있으므로 칸 사이 간격은 없앤다 */
+  row-gap: 0 !important;
+}
+[data-it="share-item"] {
+  flex: 0 0 33.3333% !important;
+  width: 33.3333% !important;
+  max-width: 33.3333% !important;
+  height: auto !important;
+  padding: 8px 2px 10px !important;
+  box-sizing: border-box !important;
+}
+[data-it="share-cell"] {
+  --x-width: 100% !important;
+  --x-height: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+/* 사진: 74px → 약 58px (단체방의 겹친 사진도 비율 그대로 줄인다), 카톡식 둥근 사각형 */
+[data-it="share-avatar"] { zoom: 0.78; }
+[data-it="share-avatar"] img,
+[data-it="share-avatar"] span { border-radius: 38% !important; }
+/* 이름: 한 줄, 가운데, 넘치면 … */
+[data-it="share-name"],
+[data-it="share-name"] > div {
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+[data-it="share-name"] span {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  text-align: center !important;
+  max-width: 100% !important;
+}
+[data-it="share-name"] span[style*="line-clamp"] { -webkit-line-clamp: 1 !important; word-break: break-all; }
+/* 보내기 버튼: 카톡 노란 버튼 */
+[data-it="share-send"] {
+  background: var(--it-yellow) !important;
+  border-radius: 8px !important;
+}
+[data-it="share-send"],
+[data-it="share-send"] * { color: var(--it-text) !important; }
+[data-it="share-send"]:hover { background: var(--it-yellow-hover) !important; }
